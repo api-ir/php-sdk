@@ -1,0 +1,18 @@
+# فایل‌هایی که ممکن است کلید در آن‌ها باشد
+*.local.php
+.env
+.env.*
+
+# خروجی build
+/build/
+/dist/
+*.zip
+
+# گزارش‌ها
+*.log
+
+# سیستم‌عامل و ویرایشگر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

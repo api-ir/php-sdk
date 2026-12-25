@@ -1,22 +1,27 @@
 <?php
 /**
  * API.IR PHP SDK
- * نمونه استفاده — تنها فایلی که echo و exit در آن مجاز است
+ * نمونه‌ی استفاده؛ تست اتصال و کلید با سرویس رایگان Echo
  *
  * @package  APIIR
  * @version  1.0.0
  * @link     https://api.ir
  */
 
-require_once __DIR__ . '/services/shahkar.php';
+require_once __DIR__ . '/services/echo.php';
 
-$result = apiir_shahkar('0010007700', '09121001000', false);
+// این سرویس هزینه ندارد
+$result = apiir_echo('علی');
 
 if (!$result['success']) {
-    echo "❌ " . htmlspecialchars($result['message']) . " (code: " . $result['code'] . ")";
+    echo 'اتصال برقرار نشد: ' . htmlspecialchars($result['message']) . ' (code: ' . $result['code'] . ')';
     exit;
 }
 
-echo $result['data'] === true
-    ? "✅ تطابق شماره موبایل با کد ملی تایید شد."
-    : "❌ شماره موبایل با کد ملی تطابق ندارد.";
+// سرویس Echo با کلید نامعتبر هم موفق است؛ درستی کلید در tokenStatus می‌آید
+if ($result['data']['tokenStatus'] !== true) {
+    echo 'اتصال برقرار است؛ کلید خود را در config.php تنظیم کنید.';
+    exit;
+}
+
+echo 'اتصال و کلید درست است: ' . htmlspecialchars($result['data']['greeting']);

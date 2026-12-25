@@ -13,17 +13,17 @@ require_once __DIR__ . '/../core.php';
 /**
  * تبدیل متن کوتاه به صوت با هوش مصنوعی بومی
  *
- * @param string $text      متن پیام
- * @param bool   $male      صدای گوینده آقا باشد یا خیر؟
- * @param int    $ttsEngine موتور هوشمند=1 موتور با هوش مصنوعی بومی=2 هوش مصنوعی خارجی=3
- * @param int    $timeout   مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (تولید صوت با هوش مصنوعی زمان‌بر است)
- * @return array خروجی data از نوع رشته است
+ * @param string $text      متن کوتاه برای تبدیل به صوت
+ * @param bool   $male      صدای گوینده‌ی آقا true و خانم false
+ * @param int    $ttsEngine موتور تبدیل؛ مقدارها در نکته آمده است
+ * @param int    $timeout   مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']
  */
-function apiir_text_to_speech($text, $male, $ttsEngine, $timeout = 120)
+function apiir_text_to_speech($text, $male, $ttsEngine, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/TextToSpeech', [
-        'text'      => $text,
+        'text'      => (string)$text,
         'male'      => (bool)$male,
-        'ttsEngine' => (int)$ttsEngine
+        'ttsEngine' => (int)$ttsEngine,
     ], $timeout);
 }

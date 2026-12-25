@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * تطبیق شماره موبایل با شماره کارت بانکی
+ * اطمینان از تعلق کارت بانکی به شماره موبایل مشتری
  *
- * @param string $mobile     موبایل با فرمت 09120001111
- * @param string $cardNumber شماره کارت بانکی
- * @param int    $timeout    مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data از نوع boolean است
+ * @param string $mobile     شماره موبایل با قالب 09120001111
+ * @param string $cardNumber شماره کارت بانکی ۱۶ رقمی
+ * @param int    $timeout    مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array مقدار $result['data'] برابر true یعنی تطابق دارد
  */
 function apiir_card_mobile_match($mobile, $cardNumber, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/CardMobileMatch', [
-        'mobile'     => $mobile,
-        'cardNumber' => $cardNumber
+        'mobile'     => (string)$mobile,
+        'cardNumber' => (string)$cardNumber,
     ], $timeout);
 }

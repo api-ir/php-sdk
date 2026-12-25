@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * دریافت مختصات و لینک نقشه از کد پستی
+ * دریافت موقعیت جغرافیایی یک کد پستی
  *
- * @param string $postalCode کد پستی
- * @param int    $timeout    مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای mapUrl, lat, long است
+ * @param string $postalCode کد پستی ۱۰ رقمی
+ * @param int    $timeout    مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['mapUrl']
  */
 function apiir_postal_code_location($postalCode, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/PostalCodeLocation', [
-        'postalCode' => $postalCode
+        'postalCode' => (string)$postalCode,
     ], $timeout);
 }

@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * دریافت نام دارنده، بانک و وضعیت فعال بودن شبا
+ * استعلام نام شخص، نام بانک و فعال بودن شبا
  *
- * @param string $iban    شماره شبا 26 رقمی به فرمت IR000000000000000000000000
- * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای name, bankName, active است
+ * @param string $iban    شماره شبا ۲۶ نویسه‌ای با پیشوند IR
+ * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['name']
  */
 function apiir_iban_info($iban, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/IbanInfo', [
-        'iban' => $iban
+        'iban' => (string)$iban,
     ], $timeout);
 }

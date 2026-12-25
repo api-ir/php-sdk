@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * تسهیلات فعال بانکی، مانده و معوقات با کد ملی
+ * استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات
  *
  * @param string $nationalCode کد ملی یا شناسه ملی
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای count, info است
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['count']
  */
 function apiir_active_loans($nationalCode, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/ActiveLoans', [
-        'nationalCode' => $nationalCode
+        'nationalCode' => (string)$nationalCode,
     ], $timeout);
 }

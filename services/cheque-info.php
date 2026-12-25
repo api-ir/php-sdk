@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * مشخصات چک صیادی با شناسه‌ی چک
+ * استعلام مشخصات کامل چک صیادی با شناسه چک
  *
- * @param string $chequeID شناسه چک صیاد
- * @param int    $timeout  مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای iban, issuedDate, expirationDate, serialNumber, seriesNumber, chequeType, branchCode, name است
+ * @param string $chequeID شناسه چک صیادی
+ * @param int    $timeout  مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['name']
  */
 function apiir_cheque_info($chequeID, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/ChequeInfo', [
-        'chequeID' => $chequeID
+        'chequeID' => (string)$chequeID,
     ], $timeout);
 }

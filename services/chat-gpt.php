@@ -11,19 +11,19 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * پردازش متن با مدل GPT نسخه ۴
+ * دسترسی به GPT نسخه ۴ برای پردازش متن
  *
- * @param string $command     نمونه: GenerateSummary
- * @param string $data        نمونه: متن نمونه برای پردازش
- * @param float  $temperature نمونه: 1
- * @param int    $timeout     مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (تولید متن با هوش مصنوعی زمان‌بر است)
- * @return array خروجی data از نوع رشته است
+ * @param string     $command     نام دستور
+ * @param string     $data        متن ورودی
+ * @param float|null $temperature مقدار temperature مدل، عدد اعشاری
+ * @param int        $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']
  */
-function apiir_chat_gpt($command, $data, $temperature = 1.0, $timeout = 120)
+function apiir_chat_gpt($command, $data, $temperature = null, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/ChatGPT', [
-        'command'     => $command,
-        'data'        => $data,
-        'temperature' => (float)$temperature
+        'command'     => (string)$command,
+        'data'        => (string)$data,
+        'temperature' => $temperature === null ? null : (float)$temperature,
     ], $timeout);
 }

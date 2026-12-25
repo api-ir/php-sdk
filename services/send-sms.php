@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * ارسال پیامک خدماتی با خط اختصاصی به لیستی از شماره‌ها
+ * ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها
  *
  * @param string $message متن پیامک
- * @param array  $mobiles موبابل ها به صورت لیست
- * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه (ارسال گروهی به لیستی از شماره‌ها)
- * @return array خروجی data از نوع عدد صحیح است
+ * @param array  $mobiles فهرست شماره‌های موبایل
+ * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']
  */
-function apiir_send_sms($message, $mobiles, $timeout = 60)
+function apiir_send_sms($message, $mobiles, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/SendSms', [
-        'message' => $message,
-        'mobiles' => (array)$mobiles
+        'message' => (string)$message,
+        'mobiles' => $mobiles,
     ], $timeout);
 }

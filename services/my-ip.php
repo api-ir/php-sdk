@@ -11,10 +11,10 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * دریافت IP عمومی برنامه برای تنظیم محدودیت IP کلید
+ * دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها
  *
- * @param int $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data از نوع رشته است
+ * @param int $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']
  */
 function apiir_my_ip($timeout = APIIR_TIMEOUT)
 {

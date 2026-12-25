@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * اعتبار پروانه‌ی پزشکی با کد نظام پزشکی
+ * استعلام اعتبار پروانه پزشکی
  *
  * @param string $medicalCode کد پیگیری مجوز
- * @param int    $timeout     مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای firstName, lastName, medicalCode, degree, city, membershipType, licenses است
+ * @param int    $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['firstName']
  */
 function apiir_medical_license($medicalCode, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/MedicalLicense', [
-        'medicalCode' => $medicalCode
+        'medicalCode' => (string)$medicalCode,
     ], $timeout);
 }

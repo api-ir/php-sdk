@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * وضعیت نظام وظیفه با کد ملی و تاریخ تولد
+ * استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد
  *
- * @param string $nationalCode کد ملی شخص جهت استعلام وضعیت نظام وظیفه
- * @param string $birthDate    تاریخ تولد شخص به فرمت yyyy/mm/dd
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای isAllowed است
+ * @param string $nationalCode کد ملی
+ * @param string $birthDate    تاریخ تولد شمسی با قالب 1370/05/20
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['isAllowed']
  */
 function apiir_military_status($nationalCode, $birthDate, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/MilitaryStatus', [
-        'nationalCode' => $nationalCode,
-        'birthDate'    => $birthDate
+        'nationalCode' => (string)$nationalCode,
+        'birthDate'    => (string)$birthDate,
     ], $timeout);
 }

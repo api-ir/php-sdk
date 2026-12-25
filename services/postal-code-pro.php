@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * دریافت آدرس دقیق و مختصات از کد پستی
+ * استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی
  *
- * @param string $postalCode کد پستی
- * @param int    $timeout    مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای province, city, town, district, street, street2, number, floor, sideFloor, buildingName, description, address, mapUrl, lat, long است
+ * @param string $postalCode کد پستی ۱۰ رقمی
+ * @param int    $timeout    مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['address']
  */
 function apiir_postal_code_pro($postalCode, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/PostalCodePro', [
-        'postalCode' => $postalCode
+        'postalCode' => (string)$postalCode,
     ], $timeout);
 }

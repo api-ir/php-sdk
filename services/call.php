@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * برقراری تماس تلفنی با پیام صوتی به لیستی از شماره‌ها
+ * برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها
  *
  * @param string $voiceID شناسه فایل صوتی
- * @param array  $numbers لیستی از شماره موبایل ها یا تلفن های ثابت
- * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه (ارسال گروهی به لیستی از شماره‌ها)
- * @return array خروجی data از نوع boolean است
+ * @param array  $numbers فهرست شماره‌های موبایل یا تلفن ثابت
+ * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array مقدار $result['data'] برابر true یعنی تماس ثبت شد
  */
-function apiir_call($voiceID, $numbers, $timeout = 60)
+function apiir_call($voiceID, $numbers, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/Call', [
-        'voiceID' => $voiceID,
-        'numbers' => (array)$numbers
+        'voiceID' => (string)$voiceID,
+        'numbers' => $numbers,
     ], $timeout);
 }

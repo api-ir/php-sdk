@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR PHP SDK
- * هسته — تنها فایلی که درخواست HTTP ارسال می‌کند
+ * هسته؛ تنها فایلی که درخواست HTTP ارسال می‌کند
  *
  * @package  APIIR
  * @version  1.0.0
@@ -10,7 +10,7 @@
 
 require_once __DIR__ . '/config.php';
 
-// پیام پیش‌فرض خطا وقتی سرویس پیامی نداده باشد
+// پیام پیش‌فرض خطا پیش از دریافت پاسخ سرور
 define('APIIR_DEFAULT_MESSAGE', 'درخواست ناموفق بود.');
 
 /**
@@ -18,7 +18,7 @@ define('APIIR_DEFAULT_MESSAGE', 'درخواست ناموفق بود.');
  *
  * @param string $url     آدرس کامل و ثابت سرویس
  * @param array  $data    بدنه‌ی درخواست
- * @param int    $timeout مهلت پاسخ به ثانیه — از سرویس می‌آید (پیش‌فرض همان سرویس یا مقدار کاربر)
+ * @param int    $timeout مقدار Timeout به ثانیه
  * @return array success / code / message / data
  */
 function apiir_request($url, array $data = [], $timeout = APIIR_TIMEOUT)
@@ -28,62 +28,46 @@ function apiir_request($url, array $data = [], $timeout = APIIR_TIMEOUT)
 
     try {
         // ۲) ارتباط با سرور
-        // بدنه‌ی خالی باید به‌صورت {} ارسال شود نه []؛ بنابراین آرایه‌ی خالی به آبجکت تبدیل می‌شود
-        $body = count($data) === 0 ? new stdClass() : $data;
+        // پارامترهای بدون مقدار حذف می‌شوند؛ (object) باعث می‌شود بدنه‌ی خالی {} باشد نه []
+        $fields = array_filter($data, static fn($value) => $value !== null);
 
         $ch = curl_init();
-
         curl_setopt_array($ch, [
             CURLOPT_URL            => $url,
-            CURLOPT_POST           => true,
-            CURLOPT_POSTFIELDS     => json_encode($body, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
-            CURLOPT_HTTPHEADER     => [
-                'Content-Type: application/json',
-                'Accept: application/json',
-                'Authorization: Bearer ' . APIIR_TOKEN
-            ],
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT        => (int)$timeout,
+            CURLOPT_TIMEOUT        => $timeout,
             CURLOPT_SSL_VERIFYHOST => APIIR_SSL_VERIFY ? 2 : 0,
-            CURLOPT_SSL_VERIFYPEER => APIIR_SSL_VERIFY
+            CURLOPT_SSL_VERIFYPEER => APIIR_SSL_VERIFY,
+            CURLOPT_HTTPHEADER     => [
+                'Accept: application/json',
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . APIIR_TOKEN,
+            ],
+            CURLOPT_POSTFIELDS     => json_encode((object)$fields, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
         ]);
-
-        $response  = curl_exec($ch);
-        $curlError = curl_error($ch);
-
-        curl_close($ch);
+        $response = curl_exec($ch);
 
         // خطای اتصال → استثنا → catch
-        if ($response === false || $curlError !== '') {
-            throw new RuntimeException($curlError !== '' ? $curlError : 'ارتباط با سرور برقرار نشد.');
+        if ($response === false) {
+            throw new RuntimeException(curl_error($ch));
         }
 
-        // پاسخ سرور، با هر کد HTTP، به قالب استاندارد تبدیل می‌شود
+        // پاسخ سرور، با هر کد HTTP، با همان نام و مقدار OpenAPI برمی‌گردد
         // JSON نامعتبر یا خارج از قالب → استثنا → catch
         $envelope = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
 
-        if (!is_array($envelope)) {
+        if (!is_array($envelope) || !array_key_exists('success', $envelope)) {
             throw new UnexpectedValueException('پاسخ سرور قالب استاندارد ندارد.');
         }
 
-        $success = isset($envelope['success']) && $envelope['success'] === true;
-        $code    = isset($envelope['code']) ? (int)$envelope['code'] : 0;
-        $data    = isset($envelope['data']) ? $envelope['data'] : null;
-        $message = isset($envelope['message']) && $envelope['message'] !== '' ? (string)$envelope['message'] : null;
-
-        // کاربر هرگز نباید خطای بی‌پیام ببیند
-        if (!$success && $message === null) {
-            $message = APIIR_DEFAULT_MESSAGE;
-        }
-
         // پر کردن result — آخرین دستور داخل try
-        $result['success'] = $success;
-        $result['code']    = $code;
-        $result['message'] = $message;
-        $result['data']    = $data;
+        $result['success'] = $envelope['success'] === true;
+        $result['code']    = (int)($envelope['code'] ?? 0);
+        $result['message'] = $envelope['message'] ?? null;
+        $result['data']    = $envelope['data'] ?? null;
 
     } catch (Throwable $e) {
-        // ۳) هر خطایی (اتصال، مهلت پاسخ، SSL، JSON نامعتبر) — فقط message پر می‌شود
+        // ۳) هر خطایی (اتصال، Timeout، SSL، JSON نامعتبر) — فقط message پر می‌شود
         $result['message'] = $e->getMessage() !== '' ? $e->getMessage() : get_class($e);
     }
 
@@ -101,9 +85,9 @@ function apiir_request($url, array $data = [], $timeout = APIIR_TIMEOUT)
 function apiir_error($message, $code = 0)
 {
     return [
-        'success'  => false,
-        'code'     => $code,
-        'message'  => $message,
-        'data'     => null,
+        'success' => false,
+        'code'    => $code,
+        'message' => $message,
+        'data'    => null,
     ];
 }

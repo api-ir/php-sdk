@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * تعداد و مبلغ چک‌های برگشتی با کد ملی
+ * استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲)
  *
  * @param string $nationalCode کد ملی
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای count, sumAmount, sumBouncedAmount است
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['count']
  */
 function apiir_unpaid_cheque($nationalCode, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/UnpaidCheque', [
-        'nationalCode' => $nationalCode
+        'nationalCode' => (string)$nationalCode,
     ], $timeout);
 }

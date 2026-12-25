@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * مشخصات هویتی و وضعیت حیات از ثبت احوال با کد ملی و تاریخ تولد
+ * استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد
  *
  * @param string $nationalCode کد ملی
- * @param string $birthDate    تاریخ تولد به فرمت : 1370/1/1
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای nationalCode, firstName, lastName, fatherName, gender, alive است
+ * @param string $birthDate    تاریخ تولد شمسی با قالب 1370/1/1
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['firstName']
  */
 function apiir_person_info($nationalCode, $birthDate, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/PersonInfo', [
-        'nationalCode' => $nationalCode,
-        'birthDate'    => $birthDate
+        'nationalCode' => (string)$nationalCode,
+        'birthDate'    => (string)$birthDate,
     ], $timeout);
 }

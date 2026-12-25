@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR PHP SDK
- * استعلام مشخصات و مدل خودرو
+ * احراز مالکیت و مشخصات و مدل خودرو
  *
  * @package  APIIR
  * @version  1.0.0
@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * شماره موتور، شاسی، VIN و مدل خودرو با کد ملی و پلاک
+ * استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک
  *
  * @param string $nationalCode کد ملی
- * @param string $plateNumber  پلاک به فرمت : ایران 11 – 1111 ب 11
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای name, engineNumber, chassisNumber, vin, model است
+ * @param string $otpCode      کد یک‌بارمصرفی که VehicleInfoOtp برای مالک فرستاده است
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['model']
  */
-function apiir_vehicle_info($nationalCode, $plateNumber, $timeout = APIIR_TIMEOUT)
+function apiir_vehicle_info($nationalCode, $otpCode, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/VehicleInfo', [
-        'nationalCode' => $nationalCode,
-        'plateNumber'  => $plateNumber
+        'nationalCode' => (string)$nationalCode,
+        'otpCode'      => (string)$otpCode,
     ], $timeout);
 }

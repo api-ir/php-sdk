@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * وضعیت درخواست و اعتبار گذرنامه با کد ملی و موبایل
+ * استعلام اعتبار و وضعیت گذرنامه‌ی فرد
  *
  * @param string $nationalCode کد ملی
- * @param string $mobile       موبایل با فرمت 09120001111
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای hasRequest, requestStatus, requestDate, postalTrackingCode, hasPassport, passportNumber, issueDate, expirationDate, passportStatus, personFound است
+ * @param string $mobile       شماره موبایل با قالب 09120001111
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['passportStatus']
  */
 function apiir_passport_status($nationalCode, $mobile, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/PassportStatus', [
-        'nationalCode' => $nationalCode,
-        'mobile'       => $mobile
+        'nationalCode' => (string)$nationalCode,
+        'mobile'       => (string)$mobile,
     ], $timeout);
 }

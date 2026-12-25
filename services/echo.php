@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * تست رایگان اتصال، کلید و ساختار پاسخ بدون کسر اعتبار
+ * تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها
  *
- * @param string $name    نام شما؟
- * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای greeting, job, quirks, tokenStatus است
+ * @param string $name    نام شما
+ * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['greeting']
  */
 function apiir_echo($name, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/Sandbox/Echo', [
-        'name' => $name
+        'name' => (string)$name,
     ], $timeout);
 }

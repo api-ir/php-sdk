@@ -11,19 +11,19 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * نمره‌ی منفی و تعداد خلافی گواهینامه
+ * استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی
  *
  * @param string $nationalCode  کد ملی
- * @param string $mobile        شماره موبایل
+ * @param string $mobile        شماره موبایل با قالب 09120001111
  * @param string $licenseNumber شماره گواهینامه
- * @param int    $timeout       مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای licenseNumber, negativeScore, offenseCount, rule است
+ * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['licenseNumber']
  */
 function apiir_driving_score($nationalCode, $mobile, $licenseNumber, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/DrivingScore', [
-        'nationalCode'  => $nationalCode,
-        'mobile'        => $mobile,
-        'licenseNumber' => $licenseNumber
+        'nationalCode'  => (string)$nationalCode,
+        'mobile'        => (string)$mobile,
+        'licenseNumber' => (string)$licenseNumber,
     ], $timeout);
 }

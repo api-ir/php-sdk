@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * رنگ اعتباری چک صیادی صادرکننده
+ * استعلام رنگ چک صیادی برای سنجش ریسک معامله
  *
  * @param string $nationalCode کد ملی یا شناسه ملی
- * @param bool   $isCompany    حقوقی یا حقیقی
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای chequeColor, chequeColorCode است
+ * @param bool   $isCompany    شخص حقوقی true و شخص حقیقی false
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['chequeColor']
  */
 function apiir_cheque_color($nationalCode, $isCompany, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/ChequeColor', [
-        'nationalCode' => $nationalCode,
-        'isCompany'    => (bool)$isCompany
+        'nationalCode' => (string)$nationalCode,
+        'isCompany'    => (bool)$isCompany,
     ], $timeout);
 }

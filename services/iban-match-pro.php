@@ -11,17 +11,17 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * تطبیق کد ملی با شبا بدون تاریخ تولد (سیاح)
+ * تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح)
  *
  * @param string $nationalCode کد ملی
- * @param string $iban         شماره شبا 26 رقمی به فرمت IR000000000000000000000000
- * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data از نوع boolean است
+ * @param string $iban         شماره شبا ۲۶ نویسه‌ای با پیشوند IR
+ * @param int    $timeout      مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array مقدار $result['data'] برابر true یعنی تطابق دارد
  */
 function apiir_iban_match_pro($nationalCode, $iban, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/IbanMatchPro', [
-        'nationalCode' => $nationalCode,
-        'iban'         => $iban
+        'nationalCode' => (string)$nationalCode,
+        'iban'         => (string)$iban,
     ], $timeout);
 }

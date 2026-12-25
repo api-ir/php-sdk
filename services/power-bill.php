@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * مبلغ و شناسه پرداخت قبض برق
+ * بررسی وضعیت پرداخت و بدهی قبض برق
  *
  * @param string $billID  شناسه قبض
- * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای amount, billID, payID, date است
+ * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['amount']
  */
 function apiir_power_bill($billID, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/PowerBill', [
-        'billID' => $billID
+        'billID' => (string)$billID,
     ], $timeout);
 }

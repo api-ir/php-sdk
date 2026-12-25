@@ -11,12 +11,12 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * دریافت تصویر پس‌زمینه‌ی روزانه از سراسر جهان
+ * دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت
  *
- * @param int $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه (پاسخ حاوی تصویر است)
- * @return array خروجی data از نوع رشته است
+ * @param int $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']
  */
-function apiir_wallpaper($timeout = 60)
+function apiir_wallpaper($timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/Wallpaper', [], $timeout);
 }

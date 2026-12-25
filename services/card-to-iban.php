@@ -11,15 +11,15 @@
 require_once __DIR__ . '/../core.php';
 
 /**
- * تبدیل شماره کارت به شبا با نام دارنده و بانک
+ * دریافت مشخصات شبای یک کارت بانکی
  *
- * @param string $cardNumber نمونه: 6037990000000000
- * @param int    $timeout    مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
- * @return array خروجی data آبجکتی با فیلدهای name, iban, bankName است
+ * @param string $cardNumber شماره کارت بانکی ۱۶ رقمی
+ * @param int    $timeout    مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+ * @return array نتیجه در $result['data']، مثل $result['data']['iban']
  */
 function apiir_card_to_iban($cardNumber, $timeout = APIIR_TIMEOUT)
 {
     return apiir_request('https://s.api.ir/api/sw1/CardToIban', [
-        'cardNumber' => $cardNumber
+        'cardNumber' => (string)$cardNumber,
     ], $timeout);
 }
